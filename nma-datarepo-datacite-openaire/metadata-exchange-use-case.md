@@ -4,6 +4,75 @@ Záznam: https://datarepo.eosc.cz/datasets/records/datst.bacck-32r88
 DOI verze: 10.48700/datst.bacck-32r88 · DOI konceptu (všech verzí): 10.48700/qys18-kkm85
 Stav ověřen 2. 12. 2026.
  
+## 0. Stav ve zdrojovém repozitáři (datarepo.eosc.cz)
+ 
+Ověřeno 2. 12. 2026 přes REST API a OAI-PMH datarepo (přes prohlížeč, robots.txt blokuje automatické nástroje).
+ 
+### Dotazy
+ 
+REST API (InvenioRDM):
+```
+https://datarepo.eosc.cz/api/datasets/datst.bacck-32r88
+https://datarepo.eosc.cz/api/datasets/datst.bacck-32r88/versions
+https://datarepo.eosc.cz/api/datasets?q="10.48700/datst.bacck-32r88"
+https://datarepo.eosc.cz/api/datasets/qys18-kkm85            (odkaz "parent" ze záznamu)
+```
+Landing pages a přesměrování DOI:
+```
+https://datarepo.eosc.cz/datasets/records/datst.bacck-32r88
+https://datarepo.eosc.cz/doi/10.48700/datst.bacck-32r88    (cílová URL v DataCite)
+https://datarepo.eosc.cz/doi/10.48700/qys18-kkm85          (cílová URL v DataCite)
+https://datarepo.eosc.cz/records/qys18-kkm85               (odkaz "parent_html")
+```
+OAI-PMH:
+```
+https://datarepo.eosc.cz/oai2d?verb=GetRecord&metadataPrefix=datacite&identifier=oai:datarepo.eosc.cz:datst.bacck-32r88
+https://datarepo.eosc.cz/oai2d?verb=GetRecord&metadataPrefix=oai_dc&identifier=oai:datarepo.eosc.cz:datst.bacck-32r88
+https://datarepo.eosc.cz/oai2d?verb=GetRecord&metadataPrefix=datacite&identifier=oai:datarepo.eosc.cz:qys18-kkm85
+https://datarepo.eosc.cz/oai2d?verb=ListIdentifiers&metadataPrefix=oai_dc&set=openaire_data
+https://datarepo.eosc.cz/oai2d?verb=ListIdentifiers&metadataPrefix=oai_dc&set=openaire
+```
+ 
+### Výsledek: REST API
+ 
+| Pole | `datst.bacck-32r88` (verze) | `qys18-kkm85` (koncept) |
+|---|---|---|
+| Existence | záznam, `published`, revize 8 | **není samostatný záznam**, je to *parent* (InvenioRDM) verze datst |
+| API | 200 | `/api/datasets/qys18-kkm85` → **410 „The record has been deleted.“**; `/records/qys18-kkm85` → 404 |
+| Vyhledání podle DOI | 1 výsledek | 0 výsledků (parent DOI se neindexuje) |
+| DOI | `pids.doi` = 10.48700/datst.bacck-32r88 (datacite) | `parent.pids.doi` = 10.48700/qys18-kkm85 (datacite) |
+| Rozlišení DOI | `/doi/…datst…` → záznam datst | `/doi/…qys18…` → záznam datst (nejnovější verze) ✅ |
+| Verze | `versions.index` 1, `is_latest` true; seznam verzí: 1 (jen datst) | – |
+| Vytvořeno / upraveno | 2026-04-23 / 2026-06-23 | – |
+| Komunita | `heyrovsky` | – |
+| publication_date | 2026-04-23 | – |
+| publisher | Eötvös Loránd Tudományegyetem | – |
+| resource_type | `dataset` | – |
+| version | nevyplněno | – |
+| related_resources | **žádné** | – |
+| rights / access | `cc-by-4.0`; `access.status` = `open`, soubory veřejné | – |
+| Soubory | 1 soubor, 3 429 150 B (ZIP) | – |
+| Autoři / financování | 10 / 7 | – |
+ 
+### Výsledek: OAI-PMH
+ 
+| | `datacite` | `oai_dc` |
+|---|---|---|
+| Záznam datst | nalezen, datestamp 2026-06-23 | nalezen |
+| Sady | `openaire_data`, `community-heyrovsky` | totéž |
+| Typ | `resourceTypeGeneral=Dataset` | **`info:eu-repo/semantics/other`** (místo dataset) |
+| Datum | Issued a Available 2026-04-23 | 2026-04-23 |
+| Vztahy | `IsVersionOf` → 10.48700/qys18-kkm85 ✅ | žádné |
+| Práva | CC BY 4.0 (SPDX); **chybí `info:eu-repo/semantics/openAccess`** | CC BY 4.0; přístup neuveden |
+| Afiliace s ROR / funding | 10 / 7 | – / – |
+| Záznam qys18 (koncept) | **No matching identifier** | – |
+ 
+Velikost sad: `openaire_data` = 207 záznamů, `openaire` = 0, `community-heyrovsky` = 83.
+ 
+### Shrnutí pro repozitář
+- Záznam verze je v produkci v pořádku a úplný; koncept existuje jen jako *parent* v InvenioRDM. DOI konceptu se správně přesměruje na nejnovější verzi, ale vlastní záznam (API, landing page, OAI-PMH) nemá. API na odkazu `parent` dokonce vrací 410 „deleted“, což je matoucí.
+- Metadata konceptu v DataCite (`IsVersionOf` sám na sebe) generuje repozitář při registraci parent DOI, ne uživatel. Jde o chybu v integraci InvenioRDM ↔ DataCite.
+- Export pro OpenAIRE (`openaire_data`) postrádá přístupová práva podle OpenAIRE Guidelines a `oai_dc` uvádí typ `other` místo dataset.
 ## 1. DataCite – dotazy na metadata
  
 ```
@@ -122,10 +191,12 @@ https://nma.eosc.cz/oai2d?verb=GetRecord&metadataPrefix=oai_datacite&identifier=
 | Identifikace hostitelského repozitáře v oai_datacite | jen URL na test1, žádný re3data ID / HostingInstitution | žádná |
  
 ### Systémová zjištění
+- **Srovnání s produkcí:** v produkčním datarepo má záznam komunitu `heyrovsky`, datum vydání 2026-04-23, poslední úpravu 2026-06-23 a vztah `IsVersionOf` → koncept. Kopie v NMA (z test1, sklizená 2026-10-27) má datum vydání 2026-01-01 a žádné vztahy, tedy neodpovídá produkčnímu stavu.
 - **Ze 194 záznamů komunity `datarepo` v NMA jich 190 pochází z testovací instance** `test1.datarepo.du.cesnet.cz`, jen 4 z produkční `datarepo.eosc.cz`. Do OpenAIRE by se přes NMA dostaly odkazy na testovací server.
 - **Sada pro OpenAIRE:** záznamy z LINDAT, které v OpenAIRE s `collectedfrom` = NMA jsou, mají sadu `openaire-nma` (8 449 záznamů). Záznam verze z datarepo v sadě `openaire-nma` **není** (jen v `openaire_data`, 8 715). Pravděpodobně proto chybí v OpenAIRE instance z NMA. Koncept (kopie z DataCite) v `openaire-nma` je, takže se v OpenAIRE může objevit po příští sklizni, s `hostedBy` = NMA jako u LINDAT.
 - **Duplicity:** komunita `datacite` obsahuje 189 záznamů s prefixem 10.48700 vedle 194 záznamů komunity `datarepo`. Část objektů z datarepo je tedy v NMA dvakrát (z repozitáře a z DataCite), bez vzájemného propojení.
 - **Export oai_datacite z NMA** nenese identifikaci zdrojového repozitáře (ani u LINDAT), což vysvětluje `hostedBy` = National Metadata Directory v OpenAIRE. Navíc generuje chybný vztah `References` sám na sebe.
+ 
 ## 4. Dotazy na zdroje (OpenAIRE, DataCite, registry)
  
 | Zdroj | Dotaz | Stav |
@@ -141,20 +212,19 @@ https://nma.eosc.cz/oai2d?verb=GetRecord&metadataPrefix=oai_datacite&identifier=
 | re3data | `https://www.re3data.org/api/v1/repository/r3d100014970` | existuje od 2026-10-15, provozovatel CESNET (ROR 050dkka69), OAI-PMH + REST uvedeny |
 | FAIRsharing (NMA) | `https://fairsharing.org/10.25504/FAIRsharing.dbab97` | „National Metadata Directory“, centrální agregátor |
 | OAI-PMH datarepo | `https://datarepo.eosc.cz/oai2d?verb=Identify` · `…?verb=ListSets` · `…?verb=ListMetadataFormats` | sady `openaire`, `openaire_data`; formáty `datacite` (kernel 4.5), `oai_dc`, `ccmm`, `ccmm-2`, `marcxml` |
-| záznam přes OAI-PMH | `https://datarepo.eosc.cz/oai2d?verb=GetRecord&identifier=oai:datarepo.eosc.cz:datst.bacck-32r88&metadataPrefix=datacite` | z mé strany neověřeno |
-| je záznam v sadě openaire_data? | `https://datarepo.eosc.cz/oai2d?verb=ListIdentifiers&metadataPrefix=oai_dc&set=openaire_data` | ověřit |
- 
-Landing page a REST API datarepo (`/api/datasets/records/…`) blokuje robots.txt pro automatické nástroje. Metadata v repozitáři jsem proto přímo nečetl a jejich stav odvozuji z DataCite a OAI-PMH.
+| záznam přes OAI-PMH | `https://datarepo.eosc.cz/oai2d?verb=GetRecord&identifier=oai:datarepo.eosc.cz:datst.bacck-32r88&metadataPrefix=datacite` | nalezen, viz sekce 0 |
+| sada openaire_data | `https://datarepo.eosc.cz/oai2d?verb=ListIdentifiers&metadataPrefix=oai_dc&set=openaire_data` | 207 záznamů, datst v ní je |
  
 ## 5. Vyhodnocení
  
 ### Zdrojový repozitář (datarepo.eosc.cz)
-- ✅ OAI-PMH s formátem DataCite a sadami `openaire` / `openaire_data`, tedy technicky připraven ke sklizni OpenAIRE.
+- ✅ Záznam verze je publikovaný, otevřený, se souborem; v OAI-PMH je v sadě `openaire_data` ve formátu DataCite.
 - ✅ Bohatá metadata: ORCID u všech autorů, ROR afiliací, 7 grantů s ROR poskytovatelů, FORD, licence SPDX.
+- ⚠️ Export pro OpenAIRE: chybí přístupová práva (`info:eu-repo/semantics/openAccess`), `oai_dc` uvádí typ `info:eu-repo/semantics/other`, sada `openaire` je prázdná.
+- ⚠️ Koncept `qys18-kkm85` je jen *parent* bez vlastního záznamu; API odkaz `parent` vrací 410 „deleted“, v OAI-PMH koncept chybí.
 - ⚠️ Vydavatel (publisher) je ELTE (afiliace jednoho autora). U dat uložených v datarepo se jako vydavatel obvykle uvádí repozitář nebo jeho provozovatel, případně instituce odpovědná za data. Ověřit, zda jde o záměr.
 - ⚠️ `resourceType` je prázdné a `version` není vyplněna, takže se verze od konceptu liší jen DOI.
-- ❌ Model verzování: koncept (qys18) má `IsVersionOf` sám na sebe. Správně má koncept mít `HasVersion` → datst a verze `IsVersionOf` → qys18. Koncept byl navíc registrován až dva měsíce po verzi (pravděpodobně dodatečná migrace).
-- ❌ Koncept nemá `alternateIdentifier` OAI, takže není jasné, zda je v OAI-PMH vůbec zastoupen.
+- ❌ Model verzování v DataCite: repozitář při registraci parent DOI posílá u konceptu `IsVersionOf` sám na sebe. Správně má koncept mít `HasVersion` → datst a verze `IsVersionOf` → qys18. Parent DOI byl navíc registrován až 2026-06-23, v den poslední úpravy verze (pravděpodobně dodatečné zapnutí konceptových DOI).
 ### DataCite
 - ✅ Oba záznamy jsou findable a kompletní na úrovni povinných i většiny doporučených polí.
 - ℹ️ Klient `KDBY.DAMQIF` nemá re3data. Podle podpory DataCite se pole už nepodporuje a vyřazuje se z API, takže to není nedostatek repozitáře. Pro OpenAIRE to ale znamená, že klienta k datovému zdroji nemůže spárovat podle DataCite a mapování musí vzniknout na straně OpenAIRE.
@@ -176,7 +246,7 @@ Landing page a REST API datarepo (`/api/datasets/records/…`) blokuje robots.tx
  
 | # | Kdo | Krok |
 |---|---|---|
-| 1 | datarepo | Opravit vztahy verzí u konceptových DOI (`HasVersion` / `IsVersionOf`), doplnit `resourceType`, `version`, zvážit `publisher`; do DataCite přidat přístupová práva (`rightsList` s `info:eu-repo/semantics/openAccess`) |
+| 1 | datarepo | Opravit generování metadat parent DOI pro DataCite (`HasVersion` místo `IsVersionOf` na sebe); doplnit `resourceType`, `version`, zvážit `publisher`; do DataCite i OAI exportu přidat přístupová práva (`info:eu-repo/semantics/openAccess`); v `oai_dc` mapovat typ na dataset; opravit odpověď 410 na odkazu `parent` |
 | 2 | NMA | **Přepojit sklizeň datarepo z `test1.datarepo.du.cesnet.cz` na produkční `datarepo.eosc.cz`** a přesklidit (týká se 190 záznamů) |
 | 2a | NMA | Vyjasnit pravidla zařazení do sady `openaire-nma` (záznamy z datarepo v ní nejsou); řešit duplicity `datarepo` × `datacite` (deduplikace podle DOI, přednost zdrojovému repozitáři) |
 | 2b | NMA | Opravit export oai_datacite: doplnit identifikaci zdrojového repozitáře (re3data ID, např. `contributor` typu HostingInstitution nebo dohodnuté pole) pro mapování `hostedBy`; odstranit `References` na vlastní DOI; převzít správné datum Issued; přenášet vztahy verzí |

@@ -5,7 +5,7 @@ Uživatelská dokumentace je na [docs.nrp.eosc.cz](https://docs.nrp.eosc.cz/en/d
 
 ## Přihlášení přes CESiD
 
-Na přihlašovací stránce je nyní jediné tlačítko **„Přihlásit se do CESiD“**. Dřívější přihlašování přes e-INFRA AAI nahradil CESiD. Jde o **nové technické řešení s novým názvem** pro stejnou službu – **přihlašovací bránu** provozovanou sderužením CESNET. Váš účet i záznamy v repozitáři zůstávají.
+Na přihlašovací stránce je nyní jediné tlačítko **„Přihlásit se do CESiD“**. Dřívější přihlašování přes e-INFRA AAI nahradil CESiD. Jde o **nové technické řešení s novým názvem** pro stejnou službu – **přihlašovací bránu** provozovanou sdružením CESNET. Váš účet i záznamy v repozitáři zůstávají.
 
 Po kliknutí na tlačítko projdete na stránkách CESiD třemi kroky:
 

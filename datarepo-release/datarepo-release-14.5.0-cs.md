@@ -15,8 +15,7 @@ Po kliknutí na tlačítko projdete na stránkách CESiD třemi kroky:
 3. Potvrdíte, že aplikace „Datový Catch-all repozitář PROD“ smí od CESiD získat vaše základní
    údaje (`openid`, `profile`, `eduperson_entitlement`, `email`) — tlačítkem **ALLOW**.
 
-Zaškrtnutím **Remember this choice** si CESiD zapamatuje vaši instituci a při dalším přihlášení
-vás už nebude žádat o její výběr.
+Zaškrtnutím **Remember this choice** si CESiD zapamatuje vaši instituci a při dalším přihlášení vás už nebude žádat o její výběr.
 
 ## Co je nového
 
@@ -28,8 +27,8 @@ vás už nebude žádat o její výběr.
 - **Statistiky záznamu** (zobrazení, stažení, objem dat) jsou nyní vpravo nad „Technická
   metadata“, ne až úplně dole.
 - **Statistika stažení** už nezapočítává zobrazení souboru v náhledu — počítají se jen skutečná stažení.
-- **Zadávání dat.** Datum publikace a časová období se zadávají jen výběrem v kalendáři, ručně je napsat nelze.
-- **Dohledatelnost ve vyhledávačích.** Repozitář poskytuje vyhledávačům seznam svých záznamů (sitemap), takže se vaše data snáz najdou třeba přes Google.
+- **Zadávání kalendářních dat** – datum zveřejnění a časová období se zadávají jen výběrem v kalendáři, ručně je napsat nelze.
+- **Dohledatelnost ve vyhledávačích** – repozitář poskytuje vyhledávačům seznam svých záznamů (sitemap), takže se vaše data snáz najdou třeba přes Google.
 
 ## Pro pokročilé
 
